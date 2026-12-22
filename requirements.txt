@@ -1,0 +1,12 @@
+# Versions used for the results in the paper (Python 3.13).  Looser ranges also work;
+# see pyproject.toml for the minimum requirements.
+numpy==2.4.2
+scipy==1.17.1
+pandas==3.0.1
+torch==2.10.0
+chime-frb-constants==2020.12
+# only for analysis/ and scripts/download_catalog2.py
+matplotlib==3.10.8
+scikit-learn==1.8.0
+requests
+tqdm==4.67.3

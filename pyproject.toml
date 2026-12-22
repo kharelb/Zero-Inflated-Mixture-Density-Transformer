@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zimdt"
+version = "1.0.0"
+description = "Zero-inflated mixture-density transformer for fast radio burst scattering timescales"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Bikash Kharel" }]
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "torch>=2.1",
+    "chime-frb-constants",
+]
+
+[project.optional-dependencies]
+# Needed by the scripts in analysis/ and scripts/download_catalog2.py.
+analysis = ["matplotlib", "scikit-learn", "requests", "tqdm"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
