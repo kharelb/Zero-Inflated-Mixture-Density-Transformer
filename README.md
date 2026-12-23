@@ -84,7 +84,7 @@ src/zimdt/          the package
     diagnose.py     scores a checkpoint on fresh simulated bursts
     ablations.py    scores several checkpoints on the same simulated test set
 analysis/           scripts that reproduce the tables and figures of the paper from data/results
-scripts/            training, ablation and prediction wrappers; catalog download
+scripts/            training, ablation and prediction wrappers; catalog download; fitburst test set and runner
 examples/           a small end-to-end example
 checkpoints/        trained models (see checkpoints/README.md)
 data/               model outputs used by the analysis, and notes on the input data (data/README.md)
@@ -118,6 +118,23 @@ agree with the numbers in the paper, and save figures and CSV files to `analysis
 | `analysis/scattering_index.py` | Section 3.10 | reliability and distribution of alpha on Catalog 2 (the baseband check of that section is not included) |
 | `analysis/n_components.py` | Section 3.11 | multi-component detection against the catalog; figure |
 | `analysis/width_vs_tau.py` | Appendix D | dependence of the tau error on the burst width; figure |
+| `analysis/burst_width.py` | Section 3.12 | width recovery on simulations, agreement with the `fitburst` and baseband widths; figure (needs the baseband catalog for its last panel) |
+| `analysis/fitburst_comparison.py` | Section 3.6 | ZI-MDT against `fitburst` on simulated bursts: Table 1, accuracy by S/N, figure panels; reads `data/results/fitburst_comparison/` |
+
+The `fitburst` comparison of Section 3.6 can be rerun from scratch.  This needs `fitburst` (`pip install fitburst`) and the
+noise spectra of `data/README.md`; one set of 400 bursts and its two-step fits take a few minutes on a few dozen cores:
+
+```bash
+python scripts/make_fitburst_testset.py --n 400 --out-dir fitburst_test/alpha4 --seed 2026 --data-dir $SPECTRA \
+    --clean --single-component --guess blind --raw-input --baseline-frac 0.1 --alpha-fixed 4
+python scripts/run_fitburst.py --npz-dir fitburst_test/alpha4/npz --out-csv fitburst_test/fb_start_width.csv --workers 28
+python scripts/run_fitburst.py --npz-dir fitburst_test/alpha4/npz --out-csv fitburst_test/fb_start_10ms.csv --workers 28 --tau-start 0.01
+python -m zimdt.predict --model fiducial --inputs "fitburst_test/alpha4/npy/*.npy" --out fitburst_test/zimdt.csv
+```
+
+`scripts/run_fitburst.py` fits each burst in its own folder with `fitburst`'s pipeline: a first fit with no scattering, a second fit
+with the scattering time free and the scattering index fixed at -4, and the F-test of the two fits.  The files in
+`data/results/fitburst_comparison/` are the outputs behind the paper's Table 1 and Figure 14.
 
 For example:
 

@@ -57,7 +57,7 @@ def load_event_catalog(path: str = DEFAULT_CATALOG) -> pd.DataFrame:
     One row per event with the catalog values the analyses use.
 
     Columns: event_id, cat_tau_ms (0 if unresolved, NaN if the fit has no scattering time),
-    cat_tau_err_ms, cat_width_ms, snr_fitb, dm_fitb, is_repeater, n_subbursts (sub-bursts
+    cat_tau_err_ms, cat_width_ms, cat_width_err_ms, snr_fitb, dm_fitb, is_repeater, n_subbursts (sub-bursts
     in the fit), excluded_flag, tns_name, repeater_name.
     """
     table = pd.read_csv(path, low_memory=False)
@@ -66,10 +66,11 @@ def load_event_catalog(path: str = DEFAULT_CATALOG) -> pd.DataFrame:
     events["cat_tau_ms"] = events["scat_time"] * 1e3
     events["cat_tau_err_ms"] = events["scat_time_err"] * 1e3
     events["cat_width_ms"] = events["width_fitb"] * 1e3
+    events["cat_width_err_ms"] = events["width_fitb_err"] * 1e3
     named = events["repeater_name"].notna() & ~events["repeater_name"].astype(str).isin(["", "-9999"])
     events["is_repeater"] = named
     events = events.merge(n_subbursts, on="event_id")
-    keep = ["event_id", "cat_tau_ms", "cat_tau_err_ms", "cat_width_ms", "snr_fitb", "dm_fitb",
+    keep = ["event_id", "cat_tau_ms", "cat_tau_err_ms", "cat_width_ms", "cat_width_err_ms", "snr_fitb", "dm_fitb",
             "is_repeater", "n_subbursts", "excluded_flag", "tns_name", "repeater_name"]
     return events[keep].reset_index(drop=True)
 

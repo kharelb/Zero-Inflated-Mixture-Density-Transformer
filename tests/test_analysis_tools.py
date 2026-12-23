@@ -18,6 +18,7 @@ CATALOG = pd.DataFrame({
     "scat_time": [0.010, 0.0, 0.0, np.nan],            # seconds
     "scat_time_err": [0.001, 0.0, 0.0, np.nan],
     "width_fitb": [0.002, 0.001, 0.001, 0.001],
+    "width_fitb_err": [0.0002, 0.0001, 0.0001, 0.0001],
     "snr_fitb": [25.0, 12.0, 12.0, 9.0],
     "dm_fitb": [300.0, 500.0, 500.0, 700.0],
     "repeater_name": [np.nan, "FRB20180916B", "FRB20180916B", np.nan],
@@ -41,6 +42,7 @@ class CatalogToolsTests(unittest.TestCase):
         self.assertEqual(len(events), 3)
         self.assertAlmostEqual(events.loc[1, "cat_tau_ms"], 10.0)
         self.assertAlmostEqual(events.loc[1, "cat_width_ms"], 2.0)
+        self.assertAlmostEqual(events.loc[1, "cat_width_err_ms"], 0.2)
         self.assertEqual(events.loc[2, "n_subbursts"], 2)
         self.assertTrue(events.loc[2, "is_repeater"])
         self.assertFalse(events.loc[1, "is_repeater"])

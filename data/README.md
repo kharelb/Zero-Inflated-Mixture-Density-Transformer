@@ -16,6 +16,7 @@ Model outputs that the scripts in `analysis/` read, so that the paper's numbers 
 | `simulation_diagnostics_fiducial_fixed_alpha{3,4,5}.csv` | the same, with the injected scattering index fixed | 3.10 |
 | `simulation_diagnostics_two_stream.csv` | two-stream model on the same simulated bursts | ablation comparisons |
 | `ablation_real_predictions/<variant>_s<seed>.csv` | each ablation variant, two seeds, on the 3,868 spectra that form the simulator's noise bank | 3.9 |
+| `fitburst_comparison/<set>_{truth,zimdt,fitburst_<start>}.csv` | the 400-burst test sets of Section 3.6 (`alpha4`, `alpha_uniform`, `alpha4_structured`): injected values, ZI-MDT predictions, and `fitburst` fits whose second fit starts at the first-fit width or at 10 ms (`alpha_uniform` also has a run that fits the scattering index) | 3.6 |
 
 The prediction files have the columns written by `python -m zimdt.predict` plus an `event_id` column.
 `tau_ms` is the scattering time at the bottom of the band (400.195 MHz), `_lo` and `_hi` bound the 68% interval,
